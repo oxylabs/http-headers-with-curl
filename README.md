@@ -12,14 +12,28 @@
 
 [<img src="https://img.shields.io/static/v1?label=&message=Curl&color=brightgreen" />](https://github.com/topics/curl) [<img src="https://img.shields.io/static/v1?label=&message=Headers&color=important" />](https://github.com/topics/headers)
 
+- [What are HTTP headers in cURL?](#what-are-http-headers-in-curl)
+
 - [Sending HTTP headers](#sending-http-headers)
 - [Sending custom HTTP headers](#sending-custom-http-headers)
 - [Sending multiple headers](#sending-multiple-headers)
 - [Get/show HTTP headers](#getshow-http-headers)
 - [Advanced tips for working with cURL headers](#advanced-tips-for-working-with-curl-headers)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
 - [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
 
 In this guide, you’ll learn how to send and receive HTTP headers using cURL, a versatile command-line tool for transferring data with URL syntax.
+
+## What are HTTP headers in cURL?
+
+An HTTP header is a name and a value separated by a colon, sent alongside a request or a response to describe it: who is asking (`User-Agent`), what the body contains (`Content-Type`), what the client will accept (`Accept`), how the response may be cached (`Cache-Control`).
+
+cURL sends a small set of headers by default and lets you add, replace or remove any of them with `-H`. That single flag covers most of what you need day to day: identifying your client, authenticating with a bearer token, requesting JSON, or reproducing a request you captured in a browser.
+
+This guide covers sending one header, sending several, reading the headers a server returns, and the less obvious cases — empty headers, removing a default header, and saving the response headers to a file.
 
 ## Sending HTTP headers
 
@@ -110,6 +124,27 @@ curl --verbose http://httpbin.org/headers
 curl -D headers.txt -o content.txt http://httpbin.org/headers
 ```
 
+## Practical use cases
+
+| Use case | The flag that does it |
+| --- | --- |
+| Setting a custom User-Agent | `-H "User-Agent: MyCustomUserAgent"` |
+| Authenticating with a token | `-H "Authorization: Bearer my-access-token"` |
+| Sending several headers at once | `-H` repeated, once per header |
+| Reading response headers only | `-I` or `--head` |
+| Reading headers and body together | `-i` or `--include` |
+| Saving headers to a file | `-D headers.txt -o content.txt` |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=http-headers-with-curl&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
 ## FAQ
 
 ### How to add headers in cURL?
@@ -149,3 +184,24 @@ To remove a header that cURL adds by default, provide the header name followed b
 ```sh
 curl -H "User-Agent:" http://httpbin.org/headers
 ```
+
+### How do I send headers through a proxy with cURL?
+
+The header flags are unchanged — add `-x` for the proxy and `-U` for its credentials, as in `curl -x pr.oxylabs.io:7777 -U "customer-USERNAME:PASSWORD" -H "User-Agent: MyCustomUserAgent" https://ip.oxylabs.io/location`.
+
+### Why does the site still return a different page than my browser?
+
+Headers are only part of what a server sees. If the content is assembled by JavaScript, no header combination will put it in the response — render the page in a browser, or let [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=http-headers-with-curl&groupid=877) return the finished HTML.
+
+## Learn more
+
+- [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=http-headers-with-curl&groupid=877) — managed fetching, rendering and parsing, and its [documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=http-headers-with-curl&groupid=877)
+- [cURL with proxy](https://oxylabs.io/blog/curl-with-proxy?utm_source=github&utm_medium=referral&utm_content=http-headers-with-curl&groupid=877) — using the same commands through a proxy server
+- [What is cURL](https://github.com/oxylabs/what-is-curl) — the wider introduction to the tool
+- [Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=http-headers-with-curl&groupid=877) and [Datacenter Proxies](https://oxylabs.io/products/datacenter-proxies?utm_source=github&utm_medium=referral&utm_content=http-headers-with-curl&groupid=877)
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=http-headers-with-curl&groupid=877)
+- [Web scraping tutorials](https://github.com/oxylabs/web-scraping-tutorials) — the full index of Oxylabs tutorial repositories
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=http-headers-with-curl&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
